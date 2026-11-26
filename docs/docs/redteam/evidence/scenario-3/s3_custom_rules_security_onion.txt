@@ -1,7 +1,0 @@
-# Skenario 3 — Custom Local Rules Security Onion (/etc/nsm/rules/local.rules)
-# Tujuan: Dokumentasi signature custom rule yang ditambahkan Blue Team untuk mendeteksi payload HTTP uji (SQLi, XSS, Path Traversal) pada port 5000/tcp
-
-analyst@SecOnion:~$ grep "PBL S3" /etc/nsm/rules/local.rules
-alert tcp any any -> 192.168.12.5 5000 (msg:"PBL S3 - HTTP SQLi Attempt on BiliCheck"; content:"id="; nocase; content:"OR"; nocase; sid:1000010; rev:1;)
-alert tcp any any -> 192.168.12.5 5000 (msg:"PBL S3 - HTTP XSS Attempt on BiliCheck"; content:"script"; nocase; content:"alert"; nocase; sid:1000011; rev:1;)
-alert tcp any any -> 192.168.12.5 5000 (msg:"PBL S3 - HTTP Path Traversal Attempt on BiliCheck"; content:"etc/passwd"; nocase; sid:1000012; rev:1;)
