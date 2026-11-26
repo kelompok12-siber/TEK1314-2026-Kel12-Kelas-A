@@ -1,8 +1,0 @@
-A3 - SSH KEY AUTHENTICATION TEST
-2026-11-25T18:13:58+00:00
-Client: Windows host-only (192.168.56.1)
-Target: Ubuntu (192.168.56.10)
-Authentication: ED25519 public key
-Result: SUCCESS
-pubkeyauthentication yes
-passwordauthentication yes

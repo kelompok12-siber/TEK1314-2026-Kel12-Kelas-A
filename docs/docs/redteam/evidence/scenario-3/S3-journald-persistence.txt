@@ -1,6 +1,0 @@
-=== Journald Storage Configuration ===
-#Storage=auto
-
-=== Journal Directories ===
-drwxr-sr-x+ 2 root systemd-journal   40 Nov 25 14:39 /run/log/journal
-drwxr-sr-x+ 3 root systemd-journal 4096 Sep 29 07:03 /var/log/journal
