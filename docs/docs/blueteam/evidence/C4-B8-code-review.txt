@@ -1,0 +1,16 @@
+BILICHECK APPLICATION CODE REVIEW
+
+File: ~/bilicheck-backend/app.py
+
+Findings:
+1. Dashboard route "/" has no authentication check.
+2. No login, logout, or session handling found.
+3. No role-based authorization check found.
+4. Dashboard query uses static SQL without user-supplied parameters.
+5. Database password is read from BILICHECK_DB_PASSWORD environment variable.
+6. No user input validation flow identified in the reviewed route.
+7. Dashboard exposes patient and bilirubin measurement fields to reachable clients.
+
+Scope:
+Review limited to app.py lines 1-180.
+This is not a complete security assessment of all application components.

@@ -1,0 +1,5 @@
+# Skenario 2a — Pengujian Akses SSH dari Jalur Admin Host-Only (Windows -> 192.168.56.10)
+# Tujuan: Memverifikasi kontrol A1 (PermitRootLogin no) dan A3 (PasswordAuthentication no)
+
+PS C:\Users\Administrator> ssh -o PubkeyAuthentication=no root@192.168.56.10
+root@192.168.56.10: Permission denied (publickey).

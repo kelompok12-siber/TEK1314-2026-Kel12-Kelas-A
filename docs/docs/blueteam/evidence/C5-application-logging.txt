@@ -1,0 +1,45 @@
+C5 - APPLICATION LOGGING EVIDENCE
+2026-11-25T18:08:26+00:00
+=== Recent service logs ===
+Nov 25 14:58:30 kelompok-12 python[953]: 192.168.12.100 - - [25/Nov/2026 14:58:30] "POST /sdk HTTP/1.1" 404 -
+Nov 25 14:58:30 kelompok-12 python[953]: 192.168.12.100 - - [25/Nov/2026 14:58:30] "GET / HTTP/1.0" 200 -
+Nov 25 14:58:30 kelompok-12 python[953]: 192.168.12.100 - - [25/Nov/2026 14:58:30] "GET /evox/about HTTP/1.1" 404 -
+Nov 25 14:58:30 kelompok-12 python[953]: 192.168.12.100 - - [25/Nov/2026 14:58:30] "GET /HNAP1 HTTP/1.1" 404 -
+Nov 25 14:58:30 kelompok-12 python[953]: 192.168.12.100 - - [25/Nov/2026 14:58:30] "GET / HTTP/1.0" 200 -
+Nov 25 14:58:30 kelompok-12 python[953]: 192.168.12.100 - - [25/Nov/2026 14:58:30] "GET / HTTP/1.1" 200 -
+Nov 25 14:58:33 kelompok-12 python[953]: 192.168.12.100 - - [25/Nov/2026 14:58:33] "HEAD / HTTP/1.1" 200 -
+Nov 25 15:19:20 kelompok-12 python[953]: 192.168.12.100 - - [25/Nov/2026 15:19:20] "GET / HTTP/1.0" 200 -
+Nov 25 15:19:20 kelompok-12 python[953]: 192.168.12.100 - - [25/Nov/2026 15:19:20] "GET /nmaplowercheck1795619957 HTTP/1.1" 404 -
+Nov 25 15:19:20 kelompok-12 python[953]: 192.168.12.100 - - [25/Nov/2026 15:19:20] "POST /sdk HTTP/1.1" 404 -
+Nov 25 15:19:20 kelompok-12 python[953]: 192.168.12.100 - - [25/Nov/2026 15:19:20] "GET / HTTP/1.0" 200 -
+Nov 25 15:19:20 kelompok-12 python[953]: 192.168.12.100 - - [25/Nov/2026 15:19:20] "GET /HNAP1 HTTP/1.1" 404 -
+Nov 25 15:19:20 kelompok-12 python[953]: 192.168.12.100 - - [25/Nov/2026 15:19:20] "GET /evox/about HTTP/1.1" 404 -
+Nov 25 15:19:20 kelompok-12 python[953]: 192.168.12.100 - - [25/Nov/2026 15:19:20] "GET / HTTP/1.0" 200 -
+Nov 25 15:19:20 kelompok-12 python[953]: 192.168.12.100 - - [25/Nov/2026 15:19:20] "GET / HTTP/1.1" 200 -
+Nov 25 15:19:23 kelompok-12 python[953]: 192.168.12.100 - - [25/Nov/2026 15:19:23] "HEAD / HTTP/1.1" 200 -
+Nov 25 17:05:10 kelompok-12 systemd[1]: Stopping bilicheck.service - Bilicheck Flask Dashboard...
+Nov 25 17:05:10 kelompok-12 systemd[1]: bilicheck.service: Deactivated successfully.
+Nov 25 17:05:10 kelompok-12 systemd[1]: Stopped bilicheck.service - Bilicheck Flask Dashboard.
+Nov 25 17:05:10 kelompok-12 systemd[1]: bilicheck.service: Consumed 5.106s CPU time, 32.4M memory peak, 9.2M memory swap peak.
+Nov 25 17:14:28 kelompok-12 systemd[1]: Started bilicheck.service - Bilicheck Flask Dashboard.
+Nov 25 17:14:29 kelompok-12 python[20558]:  * Serving Flask app 'app'
+Nov 25 17:14:29 kelompok-12 python[20558]:  * Debug mode: off
+Nov 25 17:14:29 kelompok-12 python[20558]: WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+Nov 25 17:14:29 kelompok-12 python[20558]:  * Running on http://192.168.12.5:5000
+Nov 25 17:14:29 kelompok-12 python[20558]: Press CTRL+C to quit
+Nov 25 17:14:41 kelompok-12 python[20558]: 192.168.12.5 - - [25/Nov/2026 17:14:41] "HEAD / HTTP/1.1" 200 -
+Nov 25 17:17:37 kelompok-12 python[20558]: 192.168.12.5 - - [25/Nov/2026 17:17:37] "HEAD / HTTP/1.1" 200 -
+Nov 25 17:18:04 kelompok-12 python[20558]: 192.168.12.5 - - [25/Nov/2026 17:18:04] "HEAD / HTTP/1.1" 200 -
+Nov 25 17:27:59 kelompok-12 python[20558]: 192.168.12.5 - - [25/Nov/2026 17:27:59] "HEAD / HTTP/1.1" 200 -
+Nov 25 17:28:09 kelompok-12 python[20558]: 192.168.12.5 - - [25/Nov/2026 17:28:09] "GET /login HTTP/1.1" 404 -
+Nov 25 17:38:07 kelompok-12 python[20558]: 192.168.12.100 - - [25/Nov/2026 17:38:07] "GET / HTTP/1.1" 200 -
+Nov 25 18:00:19 kelompok-12 python[20558]: 192.168.12.100 - - [25/Nov/2026 18:00:19] "GET / HTTP/1.0" 200 -
+Nov 25 18:00:24 kelompok-12 python[20558]: 192.168.12.100 - - [25/Nov/2026 18:00:24] "POST /sdk HTTP/1.1" 404 -
+Nov 25 18:00:24 kelompok-12 python[20558]: 192.168.12.100 - - [25/Nov/2026 18:00:24] "GET /nmaplowercheck1795629623 HTTP/1.1" 404 -
+Nov 25 18:00:24 kelompok-12 python[20558]: 192.168.12.100 - - [25/Nov/2026 18:00:24] "GET /evox/about HTTP/1.1" 404 -
+Nov 25 18:00:24 kelompok-12 python[20558]: 192.168.12.100 - - [25/Nov/2026 18:00:24] "GET /HNAP1 HTTP/1.1" 404 -
+Nov 25 18:00:24 kelompok-12 python[20558]: 192.168.12.100 - - [25/Nov/2026 18:00:24] "GET / HTTP/1.0" 200 -
+Nov 25 18:00:24 kelompok-12 python[20558]: 192.168.12.100 - - [25/Nov/2026 18:00:24] "GET / HTTP/1.0" 200 -
+Nov 25 18:00:24 kelompok-12 python[20558]: 192.168.12.100 - - [25/Nov/2026 18:00:24] "GET / HTTP/1.1" 200 -
+=== Logging configuration in app.py ===
+No matching logging configuration found
