@@ -1,0 +1,64 @@
+=== 1. Izin & Nama Variabel /etc/bilicheck.env ===
+-rw------- 1 root root 104 Nov 26 04:03 /etc/bilicheck.env
+BILICHECK_DB_PASSWORD
+BILICHECK_ADMIN_USER
+BILICHECK_ADMIN_PASSWORD
+
+=== 2. Implementasi @requires_auth & Fail-Closed Guard di app.py ===
+from functools import wraps
+import hmac
+import os
+from flask import Flask, Response, render_template_string, request
+import mysql.connector
+
+app = Flask(__name__)
+
+def check_auth(username, password):
+    expected_user = os.environ.get("BILICHECK_ADMIN_USER", "")
+    expected_pass = os.environ.get("BILICHECK_ADMIN_PASSWORD", "")
+    if not expected_user or not expected_pass:
+        return False
+    return (
+        hmac.compare_digest(username, expected_user)
+        and hmac.compare_digest(password, expected_pass)
+    )
+
+def requires_auth(f):
+    @wraps(f)
+    def decorated(*args, **kwargs):
+        auth = request.authorization
+        if not auth or not check_auth(auth.username or "", auth.password or ""):
+            return Response(
+                "Akses ditolak. Autentikasi diperlukan untuk membuka BiliCheck Dashboard.",
+                401,
+                {"WWW-Authenticate": 'Basic realm="BiliCheck Login Required"'},
+            )
+        return f(*args, **kwargs)
+    return decorated
+
+def get_db_connection():
+    return mysql.connector.connect(
+
+=== 3. Status Service & Log Akses (401 / 200) ===
+● bilicheck.service - Bilicheck Flask Dashboard
+     Loaded: loaded (/etc/systemd/system/bilicheck.service; enabled; preset: enabled)
+    Drop-In: /etc/systemd/system/bilicheck.service.d
+             └─hardening.conf
+     Active: active (running) since Thu 2026-11-26 04:03:50 UTC; 45min ago
+   Main PID: 24793 (python)
+      Tasks: 1 (limit: 1055)
+     Memory: 26.8M (peak: 27.1M)
+        CPU: 2.355s
+     CGroup: /system.slice/bilicheck.service
+             └─24793 /home/kel-12/bilicheck-backend/.venv/bin/python /home/kel-12/bilicheck-backend/app.py
+
+Nov 26 04:03:51 kelompok-12 python[24793]:  * Debug mode: off
+Nov 26 04:03:51 kelompok-12 python[24793]: WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+Nov 26 04:03:51 kelompok-12 python[24793]:  * Running on http://192.168.12.5:5000
+Nov 26 04:03:51 kelompok-12 python[24793]: Press CTRL+C to quit
+Nov 26 04:05:34 kelompok-12 python[24793]: 192.168.12.5 - - [26/Nov/2026 04:05:34] "GET / HTTP/1.1" 401 -
+Nov 26 04:05:34 kelompok-12 python[24793]: 192.168.12.5 - - [26/Nov/2026 04:05:34] "GET / HTTP/1.1" 401 -
+Nov 26 04:05:35 kelompok-12 python[24793]: 192.168.12.5 - - [26/Nov/2026 04:05:35] "GET / HTTP/1.1" 200 -
+Nov 26 04:05:43 kelompok-12 python[24793]: 192.168.12.100 - - [26/Nov/2026 04:05:43] "GET / HTTP/1.1" 401 -
+Nov 26 04:05:43 kelompok-12 python[24793]: 192.168.12.100 - - [26/Nov/2026 04:05:43] "GET / HTTP/1.1" 401 -
+Nov 26 04:05:43 kelompok-12 python[24793]: 192.168.12.100 - - [26/Nov/2026 04:05:43] "GET / HTTP/1.1" 200 -

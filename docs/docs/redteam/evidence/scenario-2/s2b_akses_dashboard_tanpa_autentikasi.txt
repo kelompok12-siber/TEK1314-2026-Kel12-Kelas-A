@@ -1,0 +1,48 @@
+# Skenario 2b — Pengujian Akses Dashboard Flask Tanpa Autentikasi (Kali Linux 192.168.12.100 -> 192.168.12.5:5000)
+# Tujuan: Membuktikan celah Missing Authentication (data pasien terbuka bebas dengan respons 200 OK)
+
+┌──(root㉿kali)-[~]
+└─# curl -i http://192.168.12.5:5000/ | head -n 40
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+100   1635 100   1635   0      0   4681      0                              0
+HTTP/1.1 200 OK
+Server: Werkzeug/3.1.9 Python/3.12.3
+Date: Thu, 26 Nov 2026 01:45:27 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 1635
+Connection: close
+
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BiliCheck - Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 35px; background: #f3f5f7; }
+        h1 { color: #8e1616; }
+        .card { background: white; padding: 20px; border-radius: 10px; }
+        table { border-collapse: collapse; width: 100%; background: white; }
+        th, td { padding: 12px; border-bottom: 1px solid #ddd; text-align: left; }
+        th { background: #8e1616; color: white; }
+    </style>
+</head>
+<body>
+    <h1>BiliCheck</h1>
+    <p>Dashboard simulasi monitoring pengukuran bilirubin</p>
+    <div class="card">
+        <h2>Data Pengukuran</h2>
+        <table>
+            <tr>
+                <th>Kode Pasien</th>
+                <th>Nama Bayi</th>
+                <th>Tanggal Lahir</th>
+                <th>Pengukur</th>
+                <th>Nilai Bilirubin</th>
+                <th>Waktu</th>
+            </tr>
+            
+            <tr>
+                <td>BY-D001</td>

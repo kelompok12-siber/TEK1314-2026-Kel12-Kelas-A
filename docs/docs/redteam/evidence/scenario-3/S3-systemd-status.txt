@@ -1,0 +1,22 @@
+● bilicheck.service - Bilicheck Flask Dashboard
+     Loaded: loaded (/etc/systemd/system/bilicheck.service; enabled; preset: enabled)
+    Drop-In: /etc/systemd/system/bilicheck.service.d
+             └─hardening.conf
+     Active: active (running) since Wed 2026-11-25 17:14:28 UTC; 8h ago
+   Main PID: 20558 (python)
+      Tasks: 1 (limit: 1055)
+     Memory: 25.2M (peak: 33.6M swap: 2.9M swap peak: 2.9M)
+        CPU: 15.961s
+     CGroup: /system.slice/bilicheck.service
+             └─20558 /home/kel-12/bilicheck-backend/.venv/bin/python /home/kel-12/bilicheck-backend/app.py
+
+Nov 26 01:23:21 kelompok-12 python[20558]: 192.168.12.100 - - [26/Nov/2026 01:23:21] "GET /HNAP1 HTTP/1.1" 404 -
+Nov 26 01:23:21 kelompok-12 python[20558]: 192.168.12.100 - - [26/Nov/2026 01:23:21] "GET / HTTP/1.0" 200 -
+Nov 26 01:23:21 kelompok-12 python[20558]: 192.168.12.100 - - [26/Nov/2026 01:23:21] "GET / HTTP/1.0" 200 -
+Nov 26 01:23:22 kelompok-12 python[20558]: 192.168.12.100 - - [26/Nov/2026 01:23:22] "GET / HTTP/1.1" 200 -
+Nov 26 01:40:45 kelompok-12 python[20558]: 192.168.12.5 - - [26/Nov/2026 01:40:45] "GET / HTTP/1.1" 200 -
+Nov 26 01:41:24 kelompok-12 python[20558]: 192.168.12.5 - - [26/Nov/2026 01:41:24] "GET / HTTP/1.1" 200 -
+Nov 26 01:45:27 kelompok-12 python[20558]: 192.168.12.100 - - [26/Nov/2026 01:45:27] "GET / HTTP/1.1" 200 -
+Nov 26 02:04:24 kelompok-12 python[20558]: 192.168.12.100 - - [26/Nov/2026 02:04:24] "GET /?id=1'+OR+'1'%3d'1 HTTP/1.1" 200 -
+Nov 26 02:04:24 kelompok-12 python[20558]: 192.168.12.100 - - [26/Nov/2026 02:04:24] "GET /?q=<script>alert(1)</script> HTTP/1.1" 200 -
+Nov 26 02:04:24 kelompok-12 python[20558]: 192.168.12.100 - - [26/Nov/2026 02:04:24] "GET /etc/passwd HTTP/1.1" 404 -
