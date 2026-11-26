@@ -1,3 +1,0 @@
-id	nama	username	role	created_at
-1	Admin Demo	admin_demo	admin	2026-10-15 10:30:07
-2	User Demo	user_demo	user	2026-10-15 10:30:07
